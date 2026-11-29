@@ -2,7 +2,7 @@
 
 Hosting provider directory with plans, pricing, coupons and affiliate program management for WordPress.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress), which must be installed and active first.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**, which must be installed and active first.
 **Works with:** [TLDers Affiliate Link Manager](https://github.com/tlderscom/tlders-affiliate-links-wordpress) (optional), which gives every provider a tracked `/go/provider` link with click counts.
 
 **Requirements:** WordPress 6.5+, PHP 8.0+.
@@ -42,6 +42,20 @@ $providers = TLDers\Hosting\Provider::query( [ 'type' => 'vps', 'orderby' => 'pr
 ```
 
 Filters: `tlders_host_fields` (add fields), `tlders_host_data` (change provider data), `tlders_currency_symbols`.
+
+## Free and Pro
+Everything above is free and complete. [TLDers Pro](https://tlders.com/) adds:
+- **Plans:** several per provider, with `show="plans"`.
+- **CSV import and export.**
+- **Affiliate link checker.**
+- **Extra layouts:** `layout="list"` and `layout="spotlight"`.
+
+**Hooks** (version 0.2.0):
+- `tlders_hosts_render` and `tlders_host_show` allow custom output.
+- `tlders_host_meta_box` and `tlders_host_saved` extend the provider editor.
+
+## Your data
+Deleting the plugin keeps providers unless **Delete a TLDers plugin's data when the plugin is deleted** is ticked on the TLDers dashboard. See `uninstall.php`.
 
 ## Install
 Copy this folder to `wp-content/plugins/tlders-hosting-affiliates/` (the folder must be named `tlders-hosting-affiliates`), or zip it and upload it in **Plugins → Add New → Upload**. Then activate it.

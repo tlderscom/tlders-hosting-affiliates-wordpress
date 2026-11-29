@@ -1,6 +1,7 @@
 <?php
 namespace TLDers\Hosting;
 
+use TLDers\Core\Features;
 use TLDers\Core\Module as Base;
 use TLDers\Core\Plugin;
 use WP_Post;
@@ -20,7 +21,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.1.0';
+		return '0.2.0';
 	}
 
 	public function description(): string {
@@ -37,6 +38,24 @@ final class Module extends Base {
 
 	public function render(): Render {
 		return $this->render ??= new Render( $this );
+	}
+
+	public function free_features(): array {
+		return array(
+			__( 'Hosting provider directory with plans, prices, coupons and company facts', 'tlders-hosting-affiliates' ),
+			__( 'Private affiliate program data and tracked /go/ links', 'tlders-hosting-affiliates' ),
+			__( 'Cards and comparison table shortcodes with filters and sorting', 'tlders-hosting-affiliates' ),
+			__( 'Key facts box, single-provider outputs and blocks', 'tlders-hosting-affiliates' ),
+		);
+	}
+
+	public function pro_features(): array {
+		return array(
+			'hosting.plans' => array( 'label' => __( 'Several plans per provider', 'tlders-hosting-affiliates' ), 'description' => __( 'A plan table per provider (price, renewal, storage, sites…), shown with [tlders_host show="plans"].', 'tlders-hosting-affiliates' ) ),
+			'hosting.csv' => array( 'label' => __( 'CSV import and export of providers', 'tlders-hosting-affiliates' ), 'description' => __( 'Edit your whole directory in a spreadsheet and import it back.', 'tlders-hosting-affiliates' ) ),
+			'hosting.linkcheck' => array( 'label' => __( 'Affiliate link checker', 'tlders-hosting-affiliates' ), 'description' => __( 'Every affiliate link is tested weekly; you get an email when one is broken.', 'tlders-hosting-affiliates' ) ),
+			'hosting.templates' => array( 'label' => __( 'Extra layouts', 'tlders-hosting-affiliates' ), 'description' => __( 'Compact list and spotlight layouts for the provider directory.', 'tlders-hosting-affiliates' ) ),
+		);
 	}
 
 	public function settings_fields(): array {
@@ -208,6 +227,8 @@ final class Module extends Base {
 		} elseif ( $this->setting( 'auto_link' ) && ! LinkSync::available() ) {
 			echo '<p class="description">' . esc_html__( 'Activate TLDers Affiliate Link Manager to get tracked /go/ links and click counts for this provider.', 'tlders-hosting-affiliates' ) . '</p>';
 		}
+		/** Extra provider settings (TLDers Pro adds the plan table). */
+		do_action( 'tlders_host_meta_box', $post );
 	}
 
 	public function save_meta( int $post_id, WP_Post $post ): void {
@@ -231,6 +252,8 @@ final class Module extends Base {
 		if ( $this->setting( 'auto_link' ) && 'publish' === $post->post_status ) {
 			LinkSync::sync( $post );
 		}
+		/** After a provider is saved (nonce and capability already checked). */
+		do_action( 'tlders_host_saved', $post_id );
 	}
 
 	public function columns( array $cols ): array {
@@ -274,6 +297,13 @@ final class Module extends Base {
 
 	/** Affiliate programs overview on the settings page. */
 	protected function render_settings_extra(): void {
+		/** TLDers Pro adds its tools for this plugin here. */
+		do_action( 'tlders_hosting_settings_extra', $this );
+		foreach ( array_keys( $this->pro_features() ) as $id ) {
+			if ( ! Features::can_use( $id ) ) {
+				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+			}
+		}
 		$providers = get_posts( array( 'post_type' => Provider::CPT, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 200, 'orderby' => 'title', 'order' => 'ASC' ) );
 
 		echo '<h2>' . esc_html__( 'Affiliate programs', 'tlders-hosting-affiliates' ) . '</h2>';
@@ -346,6 +376,11 @@ final class Module extends Base {
 		}
 
 		$this->enqueue_assets();
+		/** Render the list another way (TLDers Pro adds more layouts). Return null for the standard ones. */
+		$custom = apply_filters( 'tlders_hosts_render', null, $providers, $atts, $this );
+		if ( is_string( $custom ) && '' !== $custom ) {
+			return $custom;
+		}
 		$render = $this->render();
 		$html   = '<div class="tlders-tool tlders-hosts tlders-hosts--' . esc_attr( 'table' === $atts['layout'] ? 'table' : 'cards' ) . '">';
 
@@ -376,6 +411,12 @@ final class Module extends Base {
 
 		// Inline outputs get an inline wrapper so they still pick up the shared --tlders-* styles.
 		$inline = static fn( string $html ): string => '' === $html ? '' : '<span class="tlders-tool tlders-inline">' . $html . '</span>';
+
+		/** Other show= outputs (TLDers Pro adds show="plans"). Return null to fall back to the card. */
+		$custom = apply_filters( 'tlders_host_show', null, (string) $atts['show'], $p, $atts );
+		if ( is_string( $custom ) && '' !== $custom ) {
+			return $custom;
+		}
 
 		switch ( $atts['show'] ) {
 			case 'button':
