@@ -1,0 +1,40 @@
+/* TLDers Hosting Affiliates. Inherits --tlders-* variables from TLDers Core. */
+.tlders-hosts__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.tlders-host-card {
+	display: flex; flex-direction: column; gap: .6rem; padding: 1.1rem;
+	border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius);
+}
+.tlders-host-card[hidden], .tlders-host-row[hidden] { display: none; }
+.tlders-host-card__head { display: flex; align-items: center; gap: .75rem; }
+.tlders-host-card__logo { width: 3rem; height: 3rem; object-fit: contain; flex: none; border-radius: 6px; }
+.tlders-host-card__logo--text { display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; background: rgba(127,127,127,.12); }
+.tlders-host-card__name { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+.tlders-host-card__name a { text-decoration: none; }
+.tlders-host-card__excerpt { margin: 0; color: var(--tlders-muted); font-size: .92em; }
+.tlders-host-card__actions { margin-top: auto; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.tlders-host-card__more { font-size: .92em; }
+.tlders-host-btn { display: inline-block; text-decoration: none; text-align: center; }
+.tlders-host-price { font-weight: 700; font-size: 1.05em; }
+.tlders-host-rating { color: #d97706; white-space: nowrap; font-size: .95em; }
+.tlders-host-rating__num { color: var(--tlders-muted); }
+.tlders-host-perks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.tlders-host-perks li { font-size: .8em; padding: .15em .6em; border-radius: 999px; background: rgba(21,128,61,.1); color: var(--tlders-ok); }
+.tlders-host-coupon { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .5rem .7rem; border: 1px dashed var(--tlders-border); border-radius: var(--tlders-radius); font-size: .9em; }
+.tlders-host-coupon__code { font-weight: 700; }
+.tlders-host-coupon__copy { font: inherit; font-size: .85em; padding: .15em .6em; cursor: pointer; border: 1px solid var(--tlders-border); border-radius: 4px; background: transparent; color: inherit; }
+.tlders-host-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.tlders-host-filters input, .tlders-host-filters select { padding: .5em .7em; font: inherit; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); }
+.tlders-host-filters input { flex: 1 1 12rem; min-width: 0; }
+.tlders-hosts { min-width: 0; max-width: 100%; }
+.tlders-hosts__scroll { overflow-x: auto; max-width: 100%; position: relative; } /* keeps absolutely positioned screen-reader text inside the scroll box */
+.tlders-hosts--table { display: grid; grid-template-columns: minmax(0, 1fr); } /* stops the table min-width stretching the block */
+.tlders-host-table th, .tlders-host-table td { white-space: nowrap; }
+.tlders-host-table thead th { font-size: .85em; }
+.tlders-host-table .tlders-host-btn { padding: .4em .9em; font-size: .9em; }
+.tlders-yes { color: var(--tlders-ok); font-weight: 700; }
+.tlders-no { color: var(--tlders-muted); }
+.tlders-host-facts { margin: 0 0 1.5rem; padding: 1rem 1.2rem; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); }
+.tlders-host-facts__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.tlders-host-facts__cta { margin: 1rem 0 0; }
+.tlders-host-facts .tlders-host-coupon { margin-top: 1rem; }
+.tlders-tool.tlders-inline { display: inline; margin: 0; }
