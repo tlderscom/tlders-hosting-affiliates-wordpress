@@ -129,7 +129,7 @@ final class Render {
 	}
 
 	public function table( array $providers ): string {
-		$yes  = '<span class="tlders-yes" aria-label="' . esc_attr__( 'Yes', 'tlders-hosting-affiliates' ) . '">✔</span>';
+		$yes  = '<span class="tlders-yes" aria-label="' . esc_attr__( 'Yes', 'tlders-hosting-affiliates' ) . '">✓</span>';
 		$no   = '<span class="tlders-no" aria-label="' . esc_attr__( 'No', 'tlders-hosting-affiliates' ) . '">—</span>';
 		$html = '<table class="tlders-table tlders-host-table"><thead><tr>'
 			. '<th scope="col">' . esc_html__( 'Provider', 'tlders-hosting-affiliates' ) . '</th>'
