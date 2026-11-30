@@ -18,7 +18,11 @@ foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE p
 }
 delete_option( 'tlders_hosting' );
 foreach ( array( 'tlders_host_type', 'tlders_host_feature' ) as $tlders_tax ) {
-	foreach ( get_terms( array( 'taxonomy' => $tlders_tax, 'hide_empty' => false, 'fields' => 'ids' ) ) ?: array() as $tlders_t ) {
+	// The taxonomy isn't registered while a plugin is being deleted, and WordPress won't list or delete its terms until it is.
+	register_taxonomy( $tlders_tax, array() );
+	$tlders_terms = get_terms( array( 'taxonomy' => $tlders_tax, 'hide_empty' => false, 'fields' => 'ids' ) );
+	foreach ( is_array( $tlders_terms ) ? $tlders_terms : array() as $tlders_t ) {
 		wp_delete_term( (int) $tlders_t, $tlders_tax );
 	}
+	delete_option( $tlders_tax . '_children' );
 }

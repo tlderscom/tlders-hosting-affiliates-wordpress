@@ -3,7 +3,7 @@
  * Plugin Name:       TLDers Hosting Affiliates
  * Plugin URI:        https://tlders.com/
  * Description:       Hosting provider directory with plans, pricing, coupons and affiliate program management. Shortcodes: [tlders_hosts] [tlders_host]
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  tlders-core

@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: tlders-core
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Deleting the plugin keeps providers and settings unless you tick **Delete a TLDe
 This plugin does not contact any external service. Buttons link to the URLs you enter.
 
 == Changelog ==
+
+= 0.2.2 =
+* Deleting the plugin with the data option ticked now removes its categories too.
 
 = 0.2.1 =
 * Tested with WordPress 7.1. Code fixes found by Plugin Check.
