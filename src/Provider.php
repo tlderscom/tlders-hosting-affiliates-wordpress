@@ -125,7 +125,8 @@ final class Provider {
 			'name'      => get_the_title( $post ),
 			'slug'      => $post->post_name,
 			'url'       => get_permalink( $post ),
-			'excerpt'   => get_the_excerpt( $post ),
+			// Without a hand-written excerpt, get_the_excerpt() runs the_content, whose filters call this method again.
+			'excerpt'   => has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 55 ),
 			'logo'      => get_the_post_thumbnail_url( $post, 'medium' ) ?: '',
 			'types'     => wp_get_post_terms( $post->ID, self::TAX_TYPE, array( 'fields' => 'slugs' ) ),
 			'features'  => wp_get_post_terms( $post->ID, self::TAX_FEATURE, array( 'fields' => 'names' ) ),
