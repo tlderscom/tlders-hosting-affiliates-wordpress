@@ -21,7 +21,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.0';
+		return '0.2.1';
 	}
 
 	public function description(): string {
@@ -62,6 +62,7 @@ final class Module extends Base {
 		return array(
 			'archive_slug' => array( 'type' => 'text', 'label' => __( 'Directory URL slug', 'tlders-hosting-affiliates' ), 'default' => 'hosting', 'description' => __( 'Providers live at /hosting/provider-name/. Changing this changes their URLs.', 'tlders-hosting-affiliates' ) ),
 			'currency'     => array( 'type' => 'text', 'label' => __( 'Default currency', 'tlders-hosting-affiliates' ), 'default' => 'USD' ),
+			/* translators: %s: provider name */
 			'cta_text'     => array( 'type' => 'text', 'label' => __( 'Button text', 'tlders-hosting-affiliates' ), 'default' => __( 'Visit %s', 'tlders-hosting-affiliates' ), 'description' => __( '%s is replaced with the provider name.', 'tlders-hosting-affiliates' ) ),
 			'new_tab'      => array( 'type' => 'checkbox', 'label' => __( 'Open in new tab', 'tlders-hosting-affiliates' ), 'default' => true ),
 			'auto_link'    => array( 'type' => 'checkbox', 'label' => __( 'Tracked links', 'tlders-hosting-affiliates' ), 'default' => true, 'description' => __( 'Create a TLDers Affiliate Link Manager link (/go/provider) for each provider so clicks are counted. Requires that plugin.', 'tlders-hosting-affiliates' ) ),

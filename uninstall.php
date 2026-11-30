@@ -13,12 +13,12 @@ if ( ! get_option( 'tlders_delete_data' ) ) {
 }
 
 global $wpdb;
-foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", 'tlders_host' ) ) as $id ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-	wp_delete_post( (int) $id, true );
+foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", 'tlders_host' ) ) as $tlders_id ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	wp_delete_post( (int) $tlders_id, true );
 }
 delete_option( 'tlders_hosting' );
-foreach ( array( 'tlders_host_type', 'tlders_host_feature' ) as $tax ) {
-	foreach ( get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false, 'fields' => 'ids' ) ) ?: array() as $t ) {
-		wp_delete_term( (int) $t, $tax );
+foreach ( array( 'tlders_host_type', 'tlders_host_feature' ) as $tlders_tax ) {
+	foreach ( get_terms( array( 'taxonomy' => $tlders_tax, 'hide_empty' => false, 'fields' => 'ids' ) ) ?: array() as $tlders_t ) {
+		wp_delete_term( (int) $tlders_t, $tlders_tax );
 	}
 }

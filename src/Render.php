@@ -11,6 +11,7 @@ final class Render {
 	public function __construct( private Module $module ) {}
 
 	public function cta_text( array $p ): string {
+		/* translators: %s: provider name */
 		$text = (string) ( $this->module->setting( 'cta_text' ) ?: __( 'Visit %s', 'tlders-hosting-affiliates' ) );
 		return str_contains( $text, '%s' ) ? sprintf( $text, $p['name'] ) : $text;
 	}
