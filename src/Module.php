@@ -21,7 +21,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.3';
+		return '0.2.4';
 	}
 
 	public function description(): string {
@@ -205,7 +205,7 @@ final class Module extends Base {
 					default:
 						$type = array( 'number' => 'number', 'integer' => 'number', 'url' => 'url' )[ $field['type'] ] ?? 'text';
 						$step = 'number' === $field['type'] ? ' step="0.01" min="0"' : ( 'integer' === $field['type'] ? ' step="1" min="0"' : '' );
-						printf( '<input type="%s" id="%s" name="%s" value="%s" class="%s"%s>', esc_attr( $type ), esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $value ), 'text' === $type || 'url' === $type ? 'regular-text' : 'small-text', $step ); // phpcs:ignore WordPress.Security.EscapeOutput -- $step is a constant.
+						echo wp_kses( sprintf( '<input type="%s" id="%s" name="%s" value="%s" class="%s"%s>', esc_attr( $type ), esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $value ), esc_attr( 'text' === $type || 'url' === $type ? 'regular-text' : 'small-text' ), $step ), array( 'input' => array( 'type' => true, 'id' => true, 'name' => true, 'value' => true, 'class' => true, 'step' => true, 'min' => true ) ) );
 				}
 				if ( ! empty( $field['help'] ) ) {
 					echo '<p class="description">' . esc_html( $field['help'] ) . '</p>';
@@ -302,7 +302,7 @@ final class Module extends Base {
 		do_action( 'tlders_hosting_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 		$providers = get_posts( array( 'post_type' => Provider::CPT, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 200, 'orderby' => 'title', 'order' => 'ASC' ) );
@@ -352,7 +352,7 @@ final class Module extends Base {
 			return $content;
 		}
 		$this->enqueue_assets();
-		$box = '<div class="tlders-tool">' . $this->render()->facts( $p ) . '</div>';
+		$box = self::kses( '<div class="tlders-tool">' . $this->render()->facts( $p ) . '</div>' );
 		return 'bottom' === $position ? $content . $box : $box . $content;
 	}
 
@@ -380,7 +380,7 @@ final class Module extends Base {
 		/** Render the list another way (TLDers Pro adds more layouts). Return null for the standard ones. */
 		$custom = apply_filters( 'tlders_hosts_render', null, $providers, $atts, $this );
 		if ( is_string( $custom ) && '' !== $custom ) {
-			return $custom;
+			return self::kses( $custom );
 		}
 		$render = $this->render();
 		$html   = '<div class="tlders-tool tlders-hosts tlders-hosts--' . esc_attr( 'table' === $atts['layout'] ? 'table' : 'cards' ) . '">';
@@ -398,7 +398,7 @@ final class Module extends Base {
 			$html .= '<div class="tlders-hosts__grid">' . implode( '', array_map( array( $render, 'card' ), $providers ) ) . '</div>';
 		}
 		$html .= '<p class="tlders-hosts__none" hidden>' . esc_html__( 'No providers match your filters.', 'tlders-hosting-affiliates' ) . '</p>';
-		return $html . '</div>';
+		return self::kses( $html . '</div>' );
 	}
 
 	public function shortcode_host( $atts ): string {
@@ -416,22 +416,22 @@ final class Module extends Base {
 		/** Other show= outputs (TLDers Pro adds show="plans"). Return null to fall back to the card. */
 		$custom = apply_filters( 'tlders_host_show', null, (string) $atts['show'], $p, $atts );
 		if ( is_string( $custom ) && '' !== $custom ) {
-			return $custom;
+			return self::kses( $custom );
 		}
 
 		switch ( $atts['show'] ) {
 			case 'button':
-				return $inline( $render->button( $p, (string) $atts['text'] ) );
+				return self::kses( $inline( $render->button( $p, (string) $atts['text'] ) ) );
 			case 'price':
-				return $inline( $render->price( $p ) );
+				return self::kses( $inline( $render->price( $p ) ) );
 			case 'rating':
-				return $inline( $render->rating( $p ) );
+				return self::kses( $inline( $render->rating( $p ) ) );
 			case 'coupon':
-				return '<div class="tlders-tool">' . $render->coupon( $p ) . '</div>';
+				return self::kses( '<div class="tlders-tool">' . $render->coupon( $p ) . '</div>' );
 			case 'facts':
-				return '<div class="tlders-tool">' . $render->facts( $p ) . '</div>';
+				return self::kses( '<div class="tlders-tool">' . $render->facts( $p ) . '</div>' );
 			default:
-				return '<div class="tlders-tool tlders-hosts">' . $render->card( $p ) . '</div>';
+				return self::kses( '<div class="tlders-tool tlders-hosts">' . $render->card( $p ) . '</div>' );
 		}
 	}
 }

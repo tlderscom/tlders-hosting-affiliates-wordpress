@@ -2,7 +2,7 @@
 
 Hosting provider directory with plans, pricing, coupons and affiliate program management for WordPress.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**, which must be installed and active first.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**, which must be installed and active first.
 **Works with:** [TLDers Affiliate Link Manager](https://github.com/tlderscom/tlders-affiliate-links-wordpress) (optional), which gives every provider a tracked `/go/provider` link with click counts.
 
 **Requirements:** WordPress 6.5+, PHP 8.0+.
